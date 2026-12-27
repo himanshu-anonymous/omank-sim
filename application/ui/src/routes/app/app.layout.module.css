@@ -1,0 +1,32 @@
+.sidebarList {
+    --spectrum-tabs-vertical-rule-width: 0;
+
+    border-inline-start-color: transparent;
+    padding-inline: var(--spectrum-global-dimension-size-150) !important;
+
+    & a[class*='spectrum-Tabs-item'] {
+        margin-left: 0;
+        margin-bottom: var(--spectrum-global-dimension-size-50);
+        padding-left: var(--spectrum-global-dimension-size-150);
+        border-radius: 8px;
+        transition: background-color 120ms ease;
+
+        &:hover {
+            background-color: var(--spectrum-global-color-gray-200);
+        }
+
+        &[class*='is-selected'] {
+            background-color: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+
+            .sidebarListItemIcon,
+            .sidebarListItemIcon path {
+                fill: var(--energy-blue-light) !important;
+            }
+        }
+    }
+}
+
+.sidebarListItemIcon,
+.sidebarListItemIcon path {
+    fill: var(--spectrum-global-color-gray-700) !important;
+}

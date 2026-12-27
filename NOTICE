@@ -1,0 +1,12 @@
+Omank
+Copyright 2026 himanshu-anonymous
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This product includes third-party software licensed under the Apache License,
+Version 2.0. Its copyright holders are named in the headers of the source files
+they apply to. Omank has modified those files.
+
+Robot models downloaded at setup keep their own licences, including Unitree
+models from https://github.com/unitreerobotics/unitree_ros (BSD-3-Clause).
+Policy weights downloaded from Hugging Face keep their own licences.

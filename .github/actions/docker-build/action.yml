@@ -1,0 +1,102 @@
+name: Docker Build
+description: >
+  Build a Omank Docker image for a given device target.
+  Handles runner cleanup, Buildx setup, and the build itself.
+  The caller is responsible for checkout, registry login, metadata/tagging,
+  and any post-build steps (image signing).
+
+inputs:
+  device:
+    description: "Build target device (cpu, xpu, or cuda)"
+    required: true
+  push:
+    description: "Push the image to the registry (true/false)"
+    required: false
+    default: "false"
+  tags:
+    description: "Newline-separated image tags (from docker/metadata-action)"
+    required: false
+    default: ""
+  labels:
+    description: "Newline-separated image labels (from docker/metadata-action)"
+    required: false
+    default: ""
+  cache-write:
+    description: >
+      Write build cache to the registry (true/false). Set to false for
+      fork PRs where GITHUB_TOKEN cannot write to the org's packages.
+    required: false
+    default: "true"
+  use-cache:
+    description: >
+      Enable build cache (true/false). Should be disabled for RC and release
+      builds to ensure reproducibility and prevent cache poisoning attacks.
+    required: false
+    default: "true"
+  enable-compile-model:
+    description: "Use the image target containing CUDA compiler files"
+    required: false
+    default: "false"
+
+outputs:
+  digest:
+    description: "Image digest from docker/build-push-action"
+    value: ${{ steps.build.outputs.digest }}
+  image-name:
+    description: "First tag of the built image (available only when not pushing)"
+    value: ${{ steps.first-tag.outputs.name }}
+
+runs:
+  using: composite
+  steps:
+    - name: Cleanup runner
+      uses: open-edge-platform/geti-ci/actions/cleanup-runner@6f29a1ff715a9770e024317f30db57bdc0e16418 # cleanup-runner/v0.1.0
+      with:
+        type: all
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
+
+    - name: Build Docker image
+      id: build
+      uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+      with:
+        context: .
+        file: application/docker/Dockerfile
+        build-contexts: |
+          libs=library
+        target: ${{ inputs.enable-compile-model == 'true' && format('omank-{0}', inputs.device) || format('omank-{0}-redistributable', inputs.device) }}
+        platforms: linux/amd64
+        push: ${{ inputs.push }}
+        tags: ${{ inputs.tags }}
+        labels: ${{ inputs.labels }}
+        # When not pushing, load the image into the local Docker daemon so
+        # callers can run smoke tests or inspect image size.
+        load: ${{ inputs.push != 'true' }}
+        build-args: GIT_SHA=${{ github.sha }}
+        # Disable all caching (local and remote) when use-cache=false to
+        # ensure reproducible builds for RC/release without any cached layers.
+        no-cache: ${{ inputs.use-cache != 'true' }}
+        # Registry-based cache: each device variant gets its own cache
+        # image in GHCR, avoiding the 10 GB GHA cache limit that caused
+        # cache thrashing across cpu/xpu/cuda scopes (~18-20 GB total).
+        # The cache lives under the repo owner's namespace so forks read
+        # and write their own cache instead of the upstream org's.
+        # The caller must log in to ghcr.io before invoking this action.
+        # Cache reads always work (public packages); writes require
+        # packages:write which fork PRs do not have.
+        # Cache is disabled for RC/release builds (use-cache=false)
+        # to prevent cache poisoning and ensure reproducible builds.
+        cache-from: ${{ inputs.use-cache == 'true' && format('type=registry,ref=ghcr.io/{0}/omank-{1}:buildcache', github.repository_owner, inputs.device) || '' }}
+        cache-to: ${{ inputs.cache-write == 'true' && inputs.use-cache == 'true' && format('type=registry,ref=ghcr.io/{0}/omank-{1}:buildcache,mode=max,compression=zstd,image-manifest=true,ignore-error=true', github.repository_owner, inputs.device) || '' }}
+
+    - name: Extract first image tag
+      id: first-tag
+      if: inputs.push != 'true'
+      shell: bash
+      env:
+        IMAGE_TAGS: ${{ inputs.tags }}
+      run: |
+        # Grab the first tag from the newline-separated list
+        FIRST_TAG=$(echo "${IMAGE_TAGS}" | head -n1)
+        echo "name=${FIRST_TAG}" >> "$GITHUB_OUTPUT"

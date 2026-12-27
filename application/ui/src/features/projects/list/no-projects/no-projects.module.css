@@ -1,0 +1,19 @@
+.createProjectCard {
+    background-color: var(--spectrum-global-color-gray-100);
+    border: 1px solid var(--spectrum-global-color-gray-300);
+    border-radius: 16px;
+}
+
+.createProjectTitle {
+    font-size: var(--spectrum-global-dimension-font-size-500);
+    color: var(--spectrum-global-color-gray-900);
+    font-weight: 600;
+}
+
+.createProjectText {
+    max-width: 52ch;
+    font-size: var(--spectrum-global-dimension-font-size-100);
+    line-height: 1.6;
+    text-align: center;
+    color: var(--spectrum-global-color-gray-700);
+}

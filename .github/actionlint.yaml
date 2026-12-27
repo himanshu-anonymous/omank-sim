@@ -1,0 +1,8 @@
+self-hosted-runner:
+  labels: [gpu]
+
+paths:
+  .github/workflows/*.yml:
+    ignore:
+      # GitHub resolves "$/" to this repository; actionlint does not know the syntax yet.
+      - 'specifying action "\$/\.github/actions/.+" in invalid format'

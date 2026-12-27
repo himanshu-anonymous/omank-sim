@@ -1,0 +1,113 @@
+import { useCallback, useRef, useState } from 'react';
+
+import { Flex, ProgressCircle } from '@geti-ui/ui';
+import useWebSocket from 'react-use-websocket';
+
+import { fetchClient } from '../../api/client';
+import { SchemaProjectCamera } from '../../api/types';
+import { useFittedMediaSize } from './use-fitted-media-size';
+
+const CAMERA_WS_URL = fetchClient.PATH('/api/cameras/ws');
+
+const CameraCanvas = ({ camera, width, height }: { camera: SchemaProjectCamera; width: number; height: number }) => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const processingRef = useRef(false);
+    const frameQueueRef = useRef<Blob | null>(null);
+
+    const processFrame = useCallback(async (blobData: Blob) => {
+        if (processingRef.current) {
+            frameQueueRef.current = blobData;
+            return;
+        }
+
+        processingRef.current = true;
+        try {
+            let currentBlob: Blob | null = blobData;
+
+            while (currentBlob) {
+                const bitmap = await createImageBitmap(currentBlob);
+                const canvas = canvasRef.current;
+                const ctx = canvas?.getContext('2d', { alpha: false });
+
+                if (canvas && ctx) {
+                    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    setIsLoading(false);
+                }
+
+                bitmap.close();
+
+                currentBlob = frameQueueRef.current;
+                frameQueueRef.current = null;
+            }
+        } catch (error) {
+            console.error('Failed to process camera frame:', error);
+        } finally {
+            processingRef.current = false;
+        }
+    }, []);
+
+    // WebSocket message handler
+    const handleMessage = useCallback(
+        (event: WebSocketEventMap['message']) => {
+            try {
+                if (event.data instanceof Blob) {
+                    // Binary JPEG frame
+                    void processFrame(event.data);
+                } else {
+                    console.info('Received unknown event', event.data);
+                }
+            } catch (error) {
+                console.error('Failed to parse WebSocket message:', error);
+            }
+        },
+        [processFrame]
+    );
+
+    useWebSocket(CAMERA_WS_URL, {
+        queryParams: {
+            camera: JSON.stringify({
+                ...camera,
+                // Prevent the stream from resetting anytime the user changes the camera name
+                name: camera.hardware_name ?? '_',
+            }),
+        },
+        share: true,
+        shouldReconnect: () => true,
+        reconnectAttempts: 5,
+        reconnectInterval: 3000,
+        onMessage: handleMessage,
+        onError: (error) => console.error('WebSocket error:', error),
+        onClose: () => console.info('WebSocket closed'),
+    });
+
+    return (
+        <>
+            {isLoading && (
+                <Flex width='100%' height='100%' justifyContent='center' alignItems='center'>
+                    <ProgressCircle isIndeterminate />
+                </Flex>
+            )}
+            <canvas
+                ref={canvasRef}
+                width={width}
+                height={height}
+                style={{ display: isLoading ? 'none' : 'block' }}
+                aria-label={`Camera: ${camera.name}`}
+            />
+        </>
+    );
+};
+
+export const WebsocketCamera = ({ camera }: { camera: SchemaProjectCamera }) => {
+    const { containerRef, width, height } = useFittedMediaSize(
+        Number(camera.payload?.width),
+        Number(camera.payload?.height)
+    );
+
+    return (
+        <div ref={containerRef} style={{ height: '100%', width: '100%' }}>
+            <CameraCanvas camera={camera} width={width} height={height} />
+        </div>
+    );
+};

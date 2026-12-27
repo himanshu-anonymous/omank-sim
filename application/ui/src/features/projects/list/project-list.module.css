@@ -1,0 +1,53 @@
+.card {
+    height: 100%;
+    border: 1px solid var(--spectrum-global-color-gray-300);
+    border-radius: 12px;
+    background-color: var(--spectrum-global-color-gray-100);
+    overflow: hidden;
+    transition:
+        background-color 120ms ease,
+        border-color 120ms ease;
+}
+
+.card:hover {
+    background-color: var(--spectrum-global-color-gray-200);
+    border-color: var(--energy-blue);
+}
+
+.card h3 {
+    font-size: var(--spectrum-global-dimension-font-size-200);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    color: var(--spectrum-global-color-gray-700);
+    font-size: var(--spectrum-global-dimension-font-size-75);
+}
+
+.imgWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    background-color: var(--spectrum-global-color-gray-50);
+}
+
+.imgWrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.activeCard {
+    border-color: var(--energy-blue);
+}
+
+.activeCard h3 {
+    color: var(--energy-blue-light);
+}
+
+.projectsListContainer {
+    overflow-y: auto;
+    padding-bottom: var(--spectrum-global-dimension-size-300);
+}

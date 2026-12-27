@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or Discussion
+    url: https://github.com/himanshu-anonymous/omank-sim/discussions
+    about: Ask questions or start discussions here
+  - name: Security Vulnerability
+    url: https://github.com/himanshu-anonymous/omank-sim/security/advisories/new
+    about: Report security vulnerabilities privately

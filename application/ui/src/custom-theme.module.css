@@ -1,0 +1,74 @@
+.theme {
+    /* The UI kit defines these on the theme root, so they must be overridden here. */
+    --energy-blue: #8b5cf6 !important;
+    --energy-blue-light: #a78bfa !important;
+    --energy-blue-shade: #7c3aed !important;
+
+    --spectrum-global-color-gray-50: hsl(var(--surface-hue), var(--surface-sat), 6%) !important;
+    --spectrum-global-color-gray-75: hsl(var(--surface-hue), var(--surface-sat), 8%) !important;
+    --spectrum-global-color-gray-100: hsl(var(--surface-hue), var(--surface-sat), 11%) !important;
+    --spectrum-global-color-gray-200: hsl(var(--surface-hue), var(--surface-sat), 14.5%) !important;
+    --spectrum-global-color-gray-300: hsl(var(--surface-hue), var(--surface-sat), 20%) !important;
+    --spectrum-global-color-gray-400: hsl(var(--surface-hue), var(--surface-sat), 28%) !important;
+    --spectrum-global-color-gray-500: hsl(var(--surface-hue), var(--surface-sat), 38%) !important;
+    --spectrum-global-color-gray-600: hsl(var(--surface-hue), var(--surface-sat), 58%) !important;
+    --spectrum-global-color-gray-700: hsl(var(--surface-hue), var(--surface-sat), 72%) !important;
+    --spectrum-global-color-gray-800: hsl(var(--surface-hue), var(--surface-sat), 89%) !important;
+    --spectrum-global-color-gray-900: #fff;
+
+    /* Focus Ring & Outline Tokens */
+    --spectrum-alias-focus-color: #a78bfa !important;
+    --spectrum-alias-focus-ring-color: #a78bfa !important;
+    --spectrum-focus-ring-color: #a78bfa !important;
+    --spectrum-alias-border-color-focus: #a78bfa !important;
+    --spectrum-alias-border-color-key-focus: #a78bfa !important;
+
+    /* Accent & CTA Buttons */
+    --spectrum-accent-background-color-default: #7c3aed !important;
+    --spectrum-accent-background-color-hover: #6d28d9 !important;
+    --spectrum-accent-background-color-down: #5b21b6 !important;
+    --spectrum-accent-background-color-key-focus: #6d28d9 !important;
+
+    /* Spectrum Accent Scale */
+    --spectrum-accent-color-100: #f3e8ff !important;
+    --spectrum-accent-color-200: #e9d5ff !important;
+    --spectrum-accent-color-300: #d8b4fe !important;
+    --spectrum-accent-color-400: #c084fc !important;
+    --spectrum-accent-color-500: #7c3aed !important;
+    --spectrum-accent-color-600: #6d28d9 !important;
+    --spectrum-accent-color-700: #5b21b6 !important;
+    --spectrum-accent-color-800: #7c3aed !important;
+    --spectrum-accent-color-900: #6d28d9 !important;
+    --spectrum-accent-color-1000: #5b21b6 !important;
+    --spectrum-accent-color-1100: #4c1d95 !important;
+    --spectrum-accent-color-1200: #3b0764 !important;
+    --spectrum-accent-color-1300: #2e1065 !important;
+    --spectrum-accent-color-1400: #1e0847 !important;
+
+    /* Spectrum Global Blue Scale (mapped to Purple Palette) */
+    --spectrum-global-color-blue-100: #f3e8ff !important;
+    --spectrum-global-color-blue-200: #e9d5ff !important;
+    --spectrum-global-color-blue-300: #d8b4fe !important;
+    --spectrum-global-color-blue-400: #c084fc !important;
+    --spectrum-global-color-blue-500: #8b5cf6 !important;
+    --spectrum-global-color-blue-600: #7c3aed !important;
+    --spectrum-global-color-blue-700: #6d28d9 !important;
+    --spectrum-global-color-blue-800: #5b21b6 !important;
+    --spectrum-global-color-blue-900: #4c1d95 !important;
+    --spectrum-global-color-blue-1000: #2e1065 !important;
+
+    /* Tabs Selection Indicator */
+    --spectrum-tabs-selection-indicator-color: #a78bfa !important;
+
+    /* Default Background Tint (Dark Mode) */
+    --spectrum-alias-background-color-informative: #2e1065 !important;
+}
+
+:global(.spectrum--light) {
+    --spectrum-alias-background-color-informative: #f3e8ff !important;
+}
+
+:global(.spectrum--dark),
+:global(.spectrum--darkest) {
+    --spectrum-alias-background-color-informative: #2e1065 !important;
+}

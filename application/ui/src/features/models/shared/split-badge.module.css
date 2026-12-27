@@ -1,0 +1,52 @@
+.badge {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 200px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    border-radius: 4px;
+    background-color: var(--energy-blue, #7c3aed);
+    height: 20px;
+    line-height: normal;
+    padding: 2px 6px;
+    color: white;
+    text-transform: capitalize;
+}
+.badgeLeft {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px 0px 0px 4px;
+    background-color: var(--energy-blue, #7c3aed);
+    height: 20px;
+    line-height: normal;
+    padding: 2px 6px;
+    text-transform: capitalize;
+    color: black;
+}
+
+.badgeRight {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: capitalize;
+    border-radius: 0px 4px 4px 0px;
+    background-color: var(--selection-dark-blue, #2e1065);
+    height: 20px;
+    line-height: normal;
+    padding: 2px 6px;
+    color: white;
+}
+
+.badgeWrapper {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    vertical-align: middle;
+}
