@@ -53,10 +53,12 @@ That environment setup is necessary when `libvpl` is not installed to a standard
 This is separate from the dispatcher. Without the runtime/implementation, FFmpeg may build but QSV will fail at runtime. [Intel’s install docs](https://github.com/intel/libvpl/blob/main/INSTALL.md) say the base package alone is not enough and you need an implementation as well.
 
 ### 4) Install dependencies for SW encoders
+
 If the hardware accelerator is not available, you might want to fall back on SW encoders.
 You can skip this step if you do not want to enable these encoders.
 
 For libopenh264:
+
 ```bash
 git clone https://github.com/cisco/openh264.git
 make -j"$(nproc)"
@@ -64,6 +66,7 @@ sudo make install
 ```
 
 For SVT-AV1:
+
 ```bash
 git clone https://gitlab.com/AOMediaCodec/SVT-AV1.git
 cd SVT-AV1
@@ -99,6 +102,7 @@ make install
 ```
 
 You can remove these lines if you did skip step 4:
+
 ```bash
 --enable-libsvtav1 \
 --enable-libopenh264

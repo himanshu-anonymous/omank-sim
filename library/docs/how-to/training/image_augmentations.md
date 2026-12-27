@@ -16,8 +16,8 @@ Omank provides two custom transforms alongside standard torchvision transforms:
 
 | Transform                                | Source      | Description                                                |
 | ---------------------------------------- | ----------- | ---------------------------------------------------------- |
-| `physicalai.transforms.RandomChoice`     | Omank  | Randomly selects N transforms from a pool per forward pass |
-| `physicalai.transforms.RandomSharpness`  | Omank  | Samples a continuous random sharpness factor               |
+| `physicalai.transforms.RandomChoice`     | Omank       | Randomly selects N transforms from a pool per forward pass |
+| `physicalai.transforms.RandomSharpness`  | Omank       | Samples a continuous random sharpness factor               |
 | `torchvision.transforms.v2.ColorJitter`  | torchvision | Adjusts brightness, contrast, saturation, or hue           |
 | `torchvision.transforms.v2.RandomAffine` | torchvision | Applies random rotation and translation                    |
 

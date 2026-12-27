@@ -133,7 +133,12 @@ jobs:
           # Signature tests need published trainer images.
           ENABLE_IMAGE_PUBLISH: ${{ vars.ENABLE_IMAGE_PUBLISH }}
         run: |
-          uv run pytest tests -m "not slow"
+          set -o pipefail
+          if ! uv run pytest tests -m "not slow" -rfE | tee pytest.log; then
+            # Show failures on the run page, not only in the log.
+            grep -E '^(FAILED|ERROR) ' pytest.log | head -n 9 | sed 's/^/::error title=Backend test::/' || true
+            exit 1
+          fi
 
   integration-tests:
     runs-on: ubuntu-latest

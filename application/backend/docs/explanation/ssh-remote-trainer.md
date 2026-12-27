@@ -28,7 +28,7 @@ a `.env` file for any of them is silently ignored (see
 
 The SSH config path, `known_hosts` path, trainer image registry, and cosign
 signature policy are not part of this group and remain environment-only:
-they configure *how* Omank trusts a host or an image, which the
+they configure _how_ Omank trusts a host or an image, which the
 (unauthenticated) settings API must never be able to move.
 
 Omank uses trust on first use for SSH host keys. The first connection to an
@@ -95,8 +95,8 @@ enough on its own to let it run:
 ## Checking the feature's status
 
 `GET /api/remote-servers/feature-status` is unauthenticated by design (an
-authenticated status check would be circular — the UI needs the status *to
-explain* why the gated endpoints are unavailable) and returns:
+authenticated status check would be circular — the UI needs the status _to
+explain_ why the gated endpoints are unavailable) and returns:
 
 ```json
 {
@@ -117,7 +117,7 @@ reached without authentication.
   `HOST=0.0.0.0`, will cause the feature to fail closed, since there is no
   settings-page switch to turn it off instead.
 - Treat a `critical`-level `"SSH remote-trainer feature disabled at
-  startup"` log line as an operator action item: narrow `HOST` to a loopback
+startup"` log line as an operator action item: narrow `HOST` to a loopback
   address.
 - Review [`../remote-trainer.md`](../remote-trainer.md) for the server-side
   container image, network, and authentication expectations before

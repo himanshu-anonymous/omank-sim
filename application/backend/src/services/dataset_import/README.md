@@ -65,13 +65,13 @@ After detection+validation, worker moves the job to:
 - `payload.dataset_manifest_draft`
 
 The `dataset_manifest_draft.dataset_schema` field is populated with a **recording schema** inferred
-from the source dataset metadata (e.g. LeRobot `meta/info.json`).  It describes:
+from the source dataset metadata (e.g. LeRobot `meta/info.json`). It describes:
 
 - **cameras** – one entry per video stream found under `observation.images.*`,
   with name, width, height, and fps where available.
 - **robots** – one entry per robot with its joint names (derived from
   `action` / `observation.state` feature `names` by stripping per-joint
-  suffixes such as `.pos`).  The robot type comes from the top-level
+  suffixes such as `.pos`). The robot type comes from the top-level
   `robot_type` field.
 
 Both lists default to empty when the source metadata is absent or incomplete,
@@ -126,10 +126,10 @@ Contract (`adapters/base.py`):
 
 `build_draft` and `validate_pre_commit` happen at different points for different purposes:
 
-| Method | When it runs | Purpose |
-|---|---|---|
-| `build_draft` | After adapter detection, before user finalization input | Parse canonical draft manifest and return user-facing assessment messages |
-| `validate_pre_commit` | Immediately before `commit(...)` | Final gate: block execution if required data is missing or invalid |
+| Method                | When it runs                                            | Purpose                                                                   |
+| --------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `build_draft`         | After adapter detection, before user finalization input | Parse canonical draft manifest and return user-facing assessment messages |
+| `validate_pre_commit` | Immediately before `commit(...)`                        | Final gate: block execution if required data is missing or invalid        |
 
 ### Suggested naming (conceptual)
 
@@ -138,7 +138,7 @@ Current names are kept for code stability, but conceptually:
 - `build_draft` ≈ **`parse_and_assess_draft`**
 - `validate_pre_commit` ≈ **`validate_ready_to_commit`**
 
-These names better communicate intent than "pre_*" alone.
+These names better communicate intent than "pre\_\*" alone.
 
 ### "Parse, don't validate" in current design
 
@@ -208,12 +208,12 @@ Additional adapter behavior:
 
 All knobs are read from environment (or `.env` file) at startup via `Settings` in `settings.py`.
 
-| Variable | Default | Description |
-|---|---|---|
-| `DATA_IMPORT_MAX_UPLOAD_BYTES` | 100 GiB | Maximum raw archive size accepted by data-import upload endpoints. Checked by `upload_size_guard_middleware` before the body is read, and again by `check_disk_headroom` before file write. |
-| `DATA_IMPORT_MIN_FREE_BYTES` | 1 GiB | Minimum free headroom that must remain on the target filesystem *after* a write (applies to both cache dir staging and extraction destination). |
-| `DATA_IMPORT_MAX_UNCOMPRESSED_BYTES` | 200 GiB | Maximum total uncompressed size permitted across all ZIP entries. |
-| `STORAGE_DIR` | Linux: `${XDG_DATA_HOME:-~/.local/share}/physicalai`; macOS: `~/Library/Application Support/physicalai`; Docker: `/app/storage` | Root for `datasets/` (extraction destination) and `cache/imports/datasets/` (staging area). Both must live on a filesystem with adequate free space. Existing users of the old default `~/.cache/physicalai` are prompted to migrate on interactive startup; non-interactive startup fails unless `AUTO_MIGRATE_STORAGE_DIR=true` is set. |
+| Variable                             | Default                                                                                                                         | Description                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATA_IMPORT_MAX_UPLOAD_BYTES`       | 100 GiB                                                                                                                         | Maximum raw archive size accepted by data-import upload endpoints. Checked by `upload_size_guard_middleware` before the body is read, and again by `check_disk_headroom` before file write.                                                                                                                                               |
+| `DATA_IMPORT_MIN_FREE_BYTES`         | 1 GiB                                                                                                                           | Minimum free headroom that must remain on the target filesystem _after_ a write (applies to both cache dir staging and extraction destination).                                                                                                                                                                                           |
+| `DATA_IMPORT_MAX_UNCOMPRESSED_BYTES` | 200 GiB                                                                                                                         | Maximum total uncompressed size permitted across all ZIP entries.                                                                                                                                                                                                                                                                         |
+| `STORAGE_DIR`                        | Linux: `${XDG_DATA_HOME:-~/.local/share}/physicalai`; macOS: `~/Library/Application Support/physicalai`; Docker: `/app/storage` | Root for `datasets/` (extraction destination) and `cache/imports/datasets/` (staging area). Both must live on a filesystem with adequate free space. Existing users of the old default `~/.cache/physicalai` are prompted to migrate on interactive startup; non-interactive startup fails unless `AUTO_MIGRATE_STORAGE_DIR=true` is set. |
 
 ### Recommended values for large imports (≥ 50 GB)
 
@@ -247,10 +247,10 @@ Disk is touched **twice** per import: once when the raw archive lands in the cac
 
 Validation runs in the upload endpoint immediately after the archive is persisted to disk via `SafeZipArchive.validate()`:
 
-| Check | Raises | Configured by |
-|---|---|---|
-| **Nested ZIP** – any entry whose extension is `.zip` (case-insensitive) | `ZipBombDetectedError` | Internal policy (not configurable) |
-| **File count** – number of ZIP entries exceeds the limit | `ZipBombDetectedError` | Internal policy (`200000`) |
+| Check                                                                                             | Raises                 | Configured by                        |
+| ------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------ |
+| **Nested ZIP** – any entry whose extension is `.zip` (case-insensitive)                           | `ZipBombDetectedError` | Internal policy (not configurable)   |
+| **File count** – number of ZIP entries exceeds the limit                                          | `ZipBombDetectedError` | Internal policy (`200000`)           |
 | **Uncompressed bytes** – sum of all `file_size` fields in the central directory exceeds the limit | `ZipBombDetectedError` | `DATA_IMPORT_MAX_UNCOMPRESSED_BYTES` |
 
 ### Path traversal and symlink protection (`physicalai.data.archive_safety.validate_zip_entries`)

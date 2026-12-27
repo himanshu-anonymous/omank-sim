@@ -30,13 +30,13 @@ Then:
 > that job (see `trainer.store.JobStore.stash_secret`/`take_secret`), and never
 > written to disk. This service's own `HF_TOKEN` environment variable (see
 > [Optional Hugging Face token](#optional-hugging-face-token) below) is only a
-> *fallback* used when the studio sends none for a job - it is left untouched
+> _fallback_ used when the studio sends none for a job - it is left untouched
 > and used as-is whenever the studio doesn't send one, but is never itself
 > forwarded to the studio, and is overridden for the duration of any job the
-> studio *does* send a token for. **SSH-provisioned trainer containers never
+> studio _does_ send a token for. **SSH-provisioned trainer containers never
 > receive any environment variables at launch at all** (see
 > `services.ssh.docker_ops.build_run_argv`), so that fallback does not exist
-> for them - the Omank Settings page is the *only* place a token can come
+> for them - the Omank Settings page is the _only_ place a token can come
 > from for an SSH-provisioned job.
 
 ## Install
@@ -68,14 +68,14 @@ directory.
 
 > The backend honors `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY`. SSH connections use `HTTPS_PROXY`, falling back to `HTTP_PROXY`, as an HTTP CONNECT proxy. A configured proxy receives trainer traffic, including model artifact downloads; anyone who controls these variables controls where artifacts go. Run the backend only on a trusted, non-shared, non-multi-tenant host where other users cannot set them.
 
-| Variable                     | Required | Description                                  |
-| ---------------------------- | -------- | -------------------------------------------- |
-| `HF_TOKEN`                   | no       | Fallback used only when the studio sends no token for a job (see the [!IMPORTANT] note above); has no effect for SSH-provisioned trainers. |
-| `TRAINER_STORAGE_DIR`        | no       | Working directory for jobs and artifacts.    |
-| `TRAINER_MAX_CONCURRENT_JOBS`| no       | Queue concurrency (default 1).               |
-| `TRAINER_MAX_UNCOMPRESSED_BYTES` | no   | Cap on an uploaded dataset's uncompressed size. |
-| `TRAINER_MIN_FREE_BYTES`     | no       | Disk headroom kept free after extraction.    |
-| `TRAINER_PORT`               | no       | Listen port (default 8001).                  |
+| Variable                         | Required | Description                                                                                                                                |
+| -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `HF_TOKEN`                       | no       | Fallback used only when the studio sends no token for a job (see the [!IMPORTANT] note above); has no effect for SSH-provisioned trainers. |
+| `TRAINER_STORAGE_DIR`            | no       | Working directory for jobs and artifacts.                                                                                                  |
+| `TRAINER_MAX_CONCURRENT_JOBS`    | no       | Queue concurrency (default 1).                                                                                                             |
+| `TRAINER_MAX_UNCOMPRESSED_BYTES` | no       | Cap on an uploaded dataset's uncompressed size.                                                                                            |
+| `TRAINER_MIN_FREE_BYTES`         | no       | Disk headroom kept free after extraction.                                                                                                  |
+| `TRAINER_PORT`                   | no       | Listen port (default 8001).                                                                                                                |
 
 ## Run
 
@@ -167,10 +167,10 @@ only.
 
 Published tags:
 
-| Tag                         | Advanced by          | Points at                                   |
-| --------------------------- | -------------------- | -------------------------------------------- |
-| `<version>-dev-<short-sha>` | every push to `main` | that exact commit (immutable)               |
-| `main`                      | every push to `main` | newest `main` build                          |
+| Tag                         | Advanced by          | Points at                                                                                                                                                                 |
+| --------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<version>-dev-<short-sha>` | every push to `main` | that exact commit (immutable)                                                                                                                                             |
+| `main`                      | every push to `main` | newest `main` build                                                                                                                                                       |
 | `protocol-<N>`              | every push to `main` | newest signed build for the `N` compiled into that push's `TRAINER_API_PROTOCOL_VERSION` (older `protocol-<N>` values stop advancing once the workflow bumps the version) |
 
 Release channels (`X.Y.Z`, `latest`) are not published yet: `trainer-images.yml`

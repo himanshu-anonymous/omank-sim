@@ -81,10 +81,15 @@ ENV PATH="/opt/venv/bin:${PATH}" \
     HOME=/var/lib/omank-trainer \
     TRITON_CACHE_DIR=/var/lib/omank-trainer/cache/triton
 
-# Only the trainer and training packages, never the rest of the backend: no
+# Only what the trainer needs, never the rest of the backend: no
 # studio API, robots, database, or UI assets reach this image.
 COPY --link --chown=${TRAINER_UID}:${TRAINER_GID} application/backend/src/trainer /app/src/trainer
 COPY --link --chown=${TRAINER_UID}:${TRAINER_GID} application/backend/src/training /app/src/training
+# training.job needs this one helper; the rest of the package depends on the backend.
+COPY --link --chown=${TRAINER_UID}:${TRAINER_GID} \
+    application/backend/src/internal_datasets/__init__.py \
+    application/backend/src/internal_datasets/video_backend.py \
+    /app/src/internal_datasets/
 
 # The venv holds dependencies only (--no-install-project above), so the
 # documented `omank-trainer` command is provided here instead of by a
@@ -170,7 +175,7 @@ LABEL org.opencontainers.image.source="https://github.com/himanshu-anonymous/oma
       org.opencontainers.image.version="${APPLICATION_VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.title="omank-trainer-cuda" \
-      org.opencontainers.image.vendor="Open Edge Platform" \
+      org.opencontainers.image.vendor="himanshu-anonymous" \
       io.github.himanshu-anonymous.omank.trainer.api-protocol="${TRAINER_API_PROTOCOL_VERSION}" \
       io.github.himanshu-anonymous.omank.trainer.library-version="${OMANK_TRAIN_VERSION}" \
       io.github.himanshu-anonymous.omank.trainer.device="cuda"
@@ -193,7 +198,7 @@ LABEL org.opencontainers.image.source="https://github.com/himanshu-anonymous/oma
       org.opencontainers.image.version="${APPLICATION_VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.title="omank-trainer-xpu" \
-      org.opencontainers.image.vendor="Open Edge Platform" \
+      org.opencontainers.image.vendor="himanshu-anonymous" \
       io.github.himanshu-anonymous.omank.trainer.api-protocol="${TRAINER_API_PROTOCOL_VERSION}" \
       io.github.himanshu-anonymous.omank.trainer.library-version="${OMANK_TRAIN_VERSION}" \
       io.github.himanshu-anonymous.omank.trainer.device="xpu"

@@ -50,6 +50,7 @@ uv sync --extra cpu     # CPU only
 This installs all backend dependencies including FastAPI, SQLAlchemy, aiortc, and the physicalai library.
 
 ### (Optional) Enable hardware acceleration for video encoding
+
 Using hardware acceleration for video encoding can improve the speed of recording significantly.
 Please check out [this document](docs/video_hardware_acceleration_intel.md) for more information.
 
@@ -134,7 +135,7 @@ Once the server is running:
 Configuration via environment variables (see `src/settings.py`):
 
 | Variable      | Description                                                                                                  | Default                                                                                                 |
-|---------------|--------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| ------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `STORAGE_DIR` | Root directory for persistent artifacts (`datasets/`, `models/`, `snapshots/`, `robots/`, `cache/`, `logs/`) | Linux: `${XDG_DATA_HOME:-~/.local/share}/physicalai`; macOS: `~/Library/Application Support/physicalai` |
 
 Create `.env` file in backend directory for local overrides.
