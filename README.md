@@ -18,9 +18,12 @@
 
 ![Setting up a Unitree Go2 in Omank](./docs/assets/screenshots/robot-setup.webp)
 
+> [!NOTE]
+> Omank is a portfolio project. It has been tested with recorded datasets and simulation, not on a physical robot.
+
 ## What is Omank?
 
-Omank teaches robots by example. You move a robot through a task, Omank records it, trains a policy on the recordings, and runs that policy on the robot. A web app covers the whole loop, and a Python library and command line cover training and export in code.
+Omank teaches robots by example. It takes recordings of a robot being guided through a task, trains a policy on them, and exports that policy to run on a robot. You can try it without a robot by replaying existing datasets. A web app covers the whole loop, and a Python library and command line cover training and export in code.
 
 ```mermaid
 flowchart LR
@@ -52,11 +55,10 @@ Measured by the maintainer on an RTX 3050 6 GB laptop and a 16-core Xeon server.
 | **61% lower validation loss** on two-camera SO-101 manipulation    | Three generations of ACT, each continuing from the last, trained on CPU                            |
 | **2.0–2.2× faster CPU inference** \*                               | Exporting PyTorch policies to OpenVINO (0.84 → 0.38 ms and 0.85 → 0.42 ms)                         |
 | **1.78 million frames, 245 tasks, trained in under 12 minutes** \* | Task-conditioned residual network predicting 8-step action chunks, with the dataset held in memory |
-| **3.4 s of unassisted humanoid walking** in MuJoCo \*              | Evolution strategies on 14 CPU cores: 50 generations of 56 candidates in 54 seconds                |
 
 \* From separate experiment scripts that are not in this repository.
 
-These are single development runs, and low action error does not prove that a robot completes a task. Full tables are in [benchmarks](./docs/benchmarks.md).
+These are single development runs on recorded datasets. Low action error does not prove that a robot completes a task. Full tables are in [benchmarks](./docs/benchmarks.md).
 
 ### What makes it work
 
