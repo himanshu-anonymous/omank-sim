@@ -19,7 +19,7 @@ from schemas.robot import RobotAdapter
         ("Unitree_Go2_Quadruped", 12, "FL_calf.pos", "FL_calf_joint"),
     ],
 )
-def test_unitree_catalog_definitions_and_local_urdfs(
+def test_unitree_catalog_definitions(
     robot_type: str,
     expected_joint_count: int,
     sample_obs_key: str,
@@ -33,8 +33,16 @@ def test_unitree_catalog_definitions_and_local_urdfs(
     assert len(definition.asset.joint_map) == expected_joint_count
     assert definition.asset.joint_map[sample_obs_key] == [sample_urdf_joint]
 
-    urdf_path = assets.resolve_robot_urdf_path(definition)
-    assert urdf_path.is_file()
+
+@pytest.mark.skipif(
+    not assets.builtin_robot_assets_are_available(),
+    reason="robot models are not downloaded (run `omank sync-robot-assets`)",
+)
+@pytest.mark.parametrize("robot_type", ["Unitree_H1_Humanoid", "Unitree_G1_Humanoid", "Unitree_Go2_Quadruped"])
+def test_unitree_urdfs_resolve_when_downloaded(robot_type: str) -> None:
+    definition = RobotCatalogRegistry().get_definition(robot_type)
+    assert definition is not None
+    assert assets.resolve_robot_urdf_path(definition).is_file()
 
 
 def test_unitree_robot_adapter_validates_sim_connection() -> None:

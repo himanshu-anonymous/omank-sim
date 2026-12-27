@@ -21,6 +21,7 @@ TrossenTypes = Literal["Trossen_WidowXAI_Follower", "Trossen_WidowXAI_Leader"]
 TrossenBimanualTypes = Literal["Trossen_Bimanual_WidowXAI_Follower", "Trossen_Bimanual_WidowXAI_Leader"]
 
 if TYPE_CHECKING:
+    from physicalai.robot import Robot
     from physicalai_studio_plugin import CatalogRobot, CatalogRobotFactory, PortScanner
 
     from schemas import SerialPortInfo
@@ -140,7 +141,7 @@ _TROSSEN_BIMANUAL_ASSET = RobotAsset(
 
 async def _build_trossen_single_arm_driver(
     robot: CatalogRobot[TrossenSingleArmPayload], _factory: CatalogRobotFactory
-) -> WidowXAI:
+) -> Robot:
     if WidowXAI is None:
         raise RuntimeError("trossen-arm package is not installed/supported on this platform.")
     # Omank generates the robot model per registered type, so match on the
@@ -154,7 +155,7 @@ async def _build_trossen_single_arm_driver(
 
 async def _build_trossen_bimanual_driver(
     robot: CatalogRobot[TrossenBimanualPayload], _factory: CatalogRobotFactory
-) -> BimanualWidowXAI:
+) -> Robot:
     if BimanualWidowXAI is None or WidowXAI is None:
         raise RuntimeError("trossen-arm package is not installed/supported on this platform.")
     payload = robot.payload
