@@ -13,6 +13,7 @@
 !pyproject.toml
 !uv.lock
 !LICENSE
+!NOTICE
 !README.md
 
 # ---- Application-level files needed by the build ----

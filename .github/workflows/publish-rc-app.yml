@@ -59,6 +59,13 @@ jobs:
           echo "VERSION file: $FILE_VERSION"
           echo "::endgroup::"
 
+          # Only release code that is on main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag '$TAG' points to a commit that is not on main"
+            exit 1
+          fi
+          echo "✓ Commit is on main"
+
           # Validate RC number is a positive integer
           if ! [[ "$RC_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
             echo "::error::Invalid RC number '$RC_NUMBER'. RC number must be a positive integer (rc1, rc2, etc.)"
@@ -255,6 +262,8 @@ jobs:
           target: omank-trainer-${{ matrix.device }}-redistributable
           platforms: linux/amd64
           push: true
+          sbom: true
+          provenance: mode=max
           tags: ghcr.io/${{ github.repository_owner }}/omank-trainer-${{ matrix.device }}:${{ needs.validate.outputs.rc_version }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 self-hosted-runner:
   labels: [gpu]
 

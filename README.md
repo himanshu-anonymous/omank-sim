@@ -174,7 +174,7 @@ The Omank server is one Docker image holding the API and web app. Separate train
 | `ghcr.io/himanshu-anonymous/omank-trainer-cuda` | Remote training over SSH | NVIDIA GPU |
 | `ghcr.io/himanshu-anonymous/omank-trainer-xpu`  | Remote training over SSH | Intel GPU  |
 
-The images are not published yet; the Docker steps above build the server from source. It listens on port `7860` and keeps its data in the `omank-storage` volume.
+The images are not published yet; the Docker steps above build the server from source. The [release process](./docs/development/releasing.md) builds, signs and publishes them. It listens on port `7860` and keeps its data in the `omank-storage` volume.
 
 ## Documentation
 

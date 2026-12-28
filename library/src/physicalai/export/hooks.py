@@ -1,4 +1,5 @@
 # Copyright (C) 2025-2026 Intel Corporation
+# Modifications Copyright (C) 2026 himanshu-anonymous
 # SPDX-License-Identifier: Apache-2.0
 
 """Post-export hooks for model compression and optimization."""

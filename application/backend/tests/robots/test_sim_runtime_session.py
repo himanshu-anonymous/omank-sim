@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 """Tests for the dataset-replay runtime session behind ``/runtime/ws``."""
 
 from __future__ import annotations

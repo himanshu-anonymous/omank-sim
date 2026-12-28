@@ -31,7 +31,7 @@ RUN npm run build
 FROM scratch AS app-source
 
 # Root workspace manifests (needed by uv run for workspace resolution)
-COPY --link pyproject.toml uv.lock LICENSE README.md /app/
+COPY --link pyproject.toml uv.lock LICENSE NOTICE README.md /app/
 
 # Application-level README (needed by the hatch build hook to transform
 # relative URLs to absolute GitHub URLs for the PyPI description)

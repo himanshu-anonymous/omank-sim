@@ -29,18 +29,20 @@ These are off by default. Turn one on by setting the repository variable to `tru
 
 Training over SSH needs published trainer images, because the application pulls them from `ghcr.io/himanshu-anonymous` and checks that this repository signed them. If you change `trainer_image_registry` in `application/backend/src/settings.py`, change `cosign_certificate_identity_regexp` with it.
 
-## Protecting `main`
+## Protecting `main` and release tags
 
-Create a ruleset under **Settings > Rules > Rulesets** that targets `main`:
+Under **Settings > Rules > Rulesets**, choose **New ruleset > Import a ruleset** and import each file:
 
-1. Require a pull request before merging. With one maintainer, leave required approvals at 0; GitHub does not let authors approve their own pull requests.
-2. Require the status checks in the first table.
-3. Block force pushes and deletions.
-4. Require linear history, and allow squash merging only, so the checked pull request title becomes the commit message.
+- [`main.json`](../../.github/rulesets/main.json): pull requests, the status checks above, squash merging, and no force pushes or deletion. Required approvals are 0 because GitHub does not let authors approve their own pull requests. Repository admins can bypass it.
+- [`release-tags.json`](../../.github/rulesets/release-tags.json): nobody can move or delete an `app/v*` or `lib/v*` tag.
+
+Under **Settings > Advanced Security**, enable private vulnerability reporting, Dependabot alerts (not automatic pull requests, whose commits would add a bot contributor), and secret scanning with push protection.
 
 Under **Settings > General**, enable Discussions, which the issue form and docs link to.
 
-Under **Settings > Advanced Security**, enable private vulnerability reporting, Dependabot alerts (not automatic pull requests, whose commits would add a bot contributor), and secret scanning with push protection.
+## Copilot agents
+
+[`.github/agents/`](../../.github/agents/) defines three agents for the repository's **Agents** tab: a reviewer and a security checker that cannot edit files, and one that writes tests. `copilot-setup-steps.yml` installs the backend dependencies before an agent starts. Using them needs a GitHub Copilot plan that includes the cloud agent. Merging an agent's pull request can add Copilot as a contributor.
 
 ## Running checks locally
 

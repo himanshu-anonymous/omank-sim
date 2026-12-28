@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 """Check that relative links and heading anchors in Markdown files resolve.
 
 Usage: python .github/scripts/docs/check_links.py FILE [FILE ...]

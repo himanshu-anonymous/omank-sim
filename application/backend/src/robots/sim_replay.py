@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 """Dataset replay standing in for robots and cameras that are not connected.
 
 This is open-loop: a loaded policy always sees recorded states and frames, and

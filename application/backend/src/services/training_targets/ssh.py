@@ -1,4 +1,5 @@
 # Copyright (C) 2026 Intel Corporation
+# Modifications Copyright (C) 2026 himanshu-anonymous
 # SPDX-License-Identifier: Apache-2.0
 
 """SSH-provisioned training target: dials a remote server registered by SSH host alias."""

@@ -74,6 +74,9 @@ runs:
         # callers can run smoke tests or inspect image size.
         load: ${{ inputs.push != 'true' }}
         build-args: GIT_SHA=${{ github.sha }}
+        # Attestations need a registry; the local Docker daemon cannot store them.
+        sbom: ${{ inputs.push == 'true' }}
+        provenance: ${{ inputs.push == 'true' && 'mode=max' || 'false' }}
         # Disable all caching (local and remote) when use-cache=false to
         # ensure reproducible builds for RC/release without any cached layers.
         no-cache: ${{ inputs.use-cache != 'true' }}

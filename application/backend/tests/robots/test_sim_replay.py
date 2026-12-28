@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 """Unit tests for virtual dataset-replay simulation helpers."""
 
 from __future__ import annotations

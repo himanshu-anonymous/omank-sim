@@ -1,3 +1,6 @@
+# Copyright (C) 2026 himanshu-anonymous
+# SPDX-License-Identifier: Apache-2.0
+
 """Tests for built-in Unitree H1, G1, and Go2 robot catalog definitions and URDF assets."""
 
 from __future__ import annotations

@@ -1,4 +1,5 @@
 # Copyright (C) 2026 Intel Corporation
+# Modifications Copyright (C) 2026 himanshu-anonymous
 # SPDX-License-Identifier: Apache-2.0
 
 """Docker image resolution, verification, GPU-busy waiting, and container lifecycle.

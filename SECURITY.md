@@ -10,6 +10,10 @@ Include the affected version or commit, the steps to reproduce, and the impact y
 
 Only the latest commit on `main` receives security fixes.
 
+## Verifying downloads
+
+Release images are signed, and release files carry build attestations. See [verifying a release](./docs/development/releasing.md#verifying-a-release).
+
 ## Deployment assumptions
 
 The API has no authentication and is designed for one trusted user on one machine. Reaching it over a network you exposed is expected behaviour, not a vulnerability. See the [security model](./architecture.md#10-security-model).

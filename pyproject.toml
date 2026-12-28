@@ -1,4 +1,5 @@
 # Copyright (C) 2025 Intel Corporation
+# Modifications Copyright (C) 2026 himanshu-anonymous
 # SPDX-License-Identifier: Apache-2.0
 
 # NOTE: This is a minimal root pyproject.toml.
@@ -78,8 +79,9 @@ convention = "google"
 
 [tool.ruff.lint.flake8-copyright]
 notice-rgx = """
-# Copyright \\(C\\) (\\d{4}(-\\d{4})?) Intel Corporation
-# SPDX-License-Identifier: Apache-2\\.0
+# Copyright \\(C\\) (\\d{4}(-\\d{4})?) (Intel Corporation|himanshu-anonymous)
+(# Modifications Copyright \\(C\\) \\d{4} himanshu-anonymous
+)?# SPDX-License-Identifier: Apache-2\\.0
 """
 
 

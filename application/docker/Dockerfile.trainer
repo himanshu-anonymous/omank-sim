@@ -90,6 +90,7 @@ COPY --link --chown=${TRAINER_UID}:${TRAINER_GID} \
     application/backend/src/internal_datasets/__init__.py \
     application/backend/src/internal_datasets/video_backend.py \
     /app/src/internal_datasets/
+COPY --link LICENSE NOTICE /app/
 
 # The venv holds dependencies only (--no-install-project above), so the
 # documented `omank-trainer` command is provided here instead of by a

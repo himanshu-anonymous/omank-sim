@@ -1,4 +1,5 @@
 # Copyright (C) 2026 Intel Corporation
+# Modifications Copyright (C) 2026 himanshu-anonymous
 # SPDX-License-Identifier: Apache-2.0
 
 """Local training target: runs in the Omank process on a local device."""
