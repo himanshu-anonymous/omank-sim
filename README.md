@@ -178,15 +178,16 @@ The images are not published yet; the Docker steps above build the server from s
 
 ## Documentation
 
-| Guide                                  | What it covers                                    |
-| -------------------------------------- | ------------------------------------------------- |
-| [Architecture](./architecture.md)      | System design, data flow, security and trade-offs |
-| [Application](./application/README.md) | Setting up robots, recording, training, running   |
-| [Library](./library/README.md)         | Python API, command line and examples             |
-| [Benchmarks](./docs/benchmarks.md)     | Full results and their limits                     |
-| [Roadmap and terms](./context.md)      | Where Omank is going, and what its words mean     |
-| [Contributing](./CONTRIBUTING.md)      | Development setup and pull requests               |
-| [Security](./SECURITY.md)              | Reporting a vulnerability                         |
+| Guide                                     | What it covers                                    |
+| ----------------------------------------- | ------------------------------------------------- |
+| [Architecture](./architecture.md)         | System design, data flow, security and trade-offs |
+| [Application](./application/README.md)    | Setting up robots, recording, training, running   |
+| [Library](./library/README.md)            | Python API, command line and examples             |
+| [Benchmarks](./docs/benchmarks.md)        | Full results and their limits                     |
+| [Blueprints](./docs/blueprints/README.md) | Ten drawings, from the idea down to single joints |
+| [Roadmap and terms](./context.md)         | Where Omank is going, and what its words mean     |
+| [Contributing](./CONTRIBUTING.md)         | Development setup and pull requests               |
+| [Security](./SECURITY.md)                 | Reporting a vulnerability                         |
 
 ## License
 
